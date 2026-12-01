@@ -1,0 +1,349 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SQLShield | Security Console</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="page-wrapper">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="brand">
+                <div class="brand-icon">⬡</div>
+                <span>SQL<span class="accent">Shield</span></span>
+            </div>
+
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                SECURITY ACTIVE
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Hero Section -->
+            <section class="hero">
+
+                <div class="hero-tag">
+                    <span>✦</span> ADVANCED DATABASE PROTECTION
+                </div>
+
+                <h1>
+                    Your data.<br>
+                    <span>Our protection.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Intelligent SQL injection detection, encrypted storage,
+                    and secure database access — all in one system.
+                </p>
+
+                <div class="security-features">
+
+                    <div class="feature">
+                        <span class="feature-icon">⌘</span>
+                        <span>SQL Protection</span>
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">◈</span>
+                        <span>AES-256 Encryption</span>
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">⬡</span>
+                        <span>Access Control</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Security Form -->
+            <section class="security-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="eyebrow">SECURE ACCESS</span>
+                        <h2>Protected Database</h2>
+                        <p>Enter your details to securely store information.</p>
+                    </div>
+
+                    <div class="shield-badge">🛡️</div>
+
+                </div>
+
+                <form action="/secure-operation" method="POST">
+
+                    <!-- Username -->
+                    <div class="form-group">
+
+                        <label for="username">USERNAME</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+                    <!-- Password with visibility toggle -->
+                    <div class="form-group">
+
+                        <label for="password">PASSWORD</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('password', this)"
+                                aria-label="Show password"
+                                title="Show password">
+
+                                👁
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Sensitive Information -->
+                    <div class="form-group">
+
+                        <label for="sensitive_data">SENSITIVE INFORMATION</label>
+
+                        <textarea
+                            id="sensitive_data"
+                            name="sensitive_data"
+                            placeholder="Enter information to encrypt..."
+                            rows="3"
+                            required></textarea>
+
+                    </div>
+
+                    <!-- Capability Code with visibility toggle -->
+                    <div class="form-group">
+
+                        <label for="capability_code">
+                            CAPABILITY AUTHORIZATION CODE
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="capability_code"
+                                name="capability_code"
+                                placeholder="Enter authorization code"
+                                required>
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('capability_code', this)"
+                                aria-label="Show authorization code"
+                                title="Show authorization code">
+
+                                👁
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit">
+
+                        <span>🔐</span>
+
+                        Securely Store Data
+
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+                <!-- Response Message -->
+                {% if message %}
+
+                <div class="result {{ status }}">
+
+                    {% if status == "success" %}
+
+                        <span class="result-icon">✓</span>
+
+                    {% elif status == "blocked" %}
+
+                        <span class="result-icon">⚠</span>
+
+                    {% else %}
+
+                        <span class="result-icon">!</span>
+
+                    {% endif %}
+
+                    <div>
+
+                        <strong>
+
+                            {% if status == "success" %}
+
+                                SECURITY VERIFIED
+
+                            {% elif status == "blocked" %}
+
+                                ATTACK BLOCKED
+
+                            {% else %}
+
+                                ACCESS DENIED
+
+                            {% endif %}
+
+                        </strong>
+
+                        <p>{{ message }}</p>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                <!-- Card Footer -->
+                <div class="card-footer">
+
+                    <span>🔒 ENCRYPTED CONNECTION</span>
+
+                    <span>•</span>
+
+                    <span>SECURE PROCESSING</span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Security Features -->
+        <section class="protection-strip">
+
+            <div class="protection-item">
+
+                <div class="protection-icon cyan">01</div>
+
+                <div>
+                    <h3>Threat Detection</h3>
+                    <p>Malicious SQL patterns identified and blocked.</p>
+                </div>
+
+            </div>
+
+            <div class="protection-item">
+
+                <div class="protection-icon purple">02</div>
+
+                <div>
+                    <h3>Double-Layer Security</h3>
+                    <p>Input validation and parameterized queries.</p>
+                </div>
+
+            </div>
+
+            <div class="protection-item">
+
+                <div class="protection-icon green">03</div>
+
+                <div>
+                    <h3>Encrypted Storage</h3>
+                    <p>Sensitive data protected using AES-256.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+
+            <div class="footer-brand">
+                🛡️ SQLShield
+            </div>
+
+            <p>SQL Injection Detection & Prevention System</p>
+
+            <p class="footer-copy">
+                Built with Flask · AES-256 · Secure SQL
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- Password Visibility Toggle -->
+    <script>
+
+        function togglePassword(fieldId, button) {
+
+            const field = document.getElementById(fieldId);
+
+            if (field.type === "password") {
+
+                field.type = "text";
+
+                button.innerHTML = "🙈";
+
+                button.setAttribute("aria-label", "Hide password");
+
+                button.setAttribute("title", "Hide password");
+
+            } else {
+
+                field.type = "password";
+
+                button.innerHTML = "👁";
+
+                button.setAttribute("aria-label", "Show password");
+
+                button.setAttribute("title", "Show password");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
+```
