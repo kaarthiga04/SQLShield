@@ -1,3 +1,4 @@
+
 import os
 import secrets
 import hmac
@@ -7,6 +8,13 @@ CAPABILITY_FILE = "capability.key"
 
 def load_or_create_capability():
 
+    # Use environment variable on cloud deployment
+    env_code = os.environ.get("CAPABILITY_CODE", "").strip()
+
+    if env_code:
+        return env_code
+
+    # Use local key file during development
     if os.path.exists(CAPABILITY_FILE):
         with open(CAPABILITY_FILE, "r") as file:
             return file.read().strip()
